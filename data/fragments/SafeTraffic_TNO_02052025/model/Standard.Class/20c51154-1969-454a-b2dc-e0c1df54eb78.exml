@@ -18,6 +18,24 @@
       <LINK relation="Extension">
         <FOREIGNID name="Trigger" mc="Infrastructure.Stereotype" uid="d385b57a-f3ae-45f5-90b4-bfc96c3ea0c3"/>
       </LINK>
+      <COMP relation="Properties">
+        <OBJECT>
+          <ID name="d385b57a-f3ae-45f5-90b4-bfc96c3ea0c3" mc="Infrastructure.TypedPropertyTable" uid="76e81042-da97-4bb8-a6e6-f0f37b26e479"/>
+          <ATTRIBUTES>
+            <ATT name="Name"><![CDATA[d385b57a-f3ae-45f5-90b4-bfc96c3ea0c3]]></ATT>
+            <ATT name="Content"><![CDATA[#Sat Sep 06 01:23:51 CEST 2025
+condition=warning_delivery_delay_ms > 500
+action=configure WarningDeliveryService\: priority\: high
+]]></ATT>
+            <ATT name="status">1970354901745664</ATT>
+          </ATTRIBUTES>
+          <DEPENDENCIES>
+            <LINK relation="Type">
+              <FOREIGNID name="TriggerTable" mc="Infrastructure.PropertyTableDefinition" uid="79e95ecd-2038-452e-89c3-8fb65ecf1363"/>
+            </LINK>
+          </DEPENDENCIES>
+        </OBJECT>
+      </COMP>
     </DEPENDENCIES>
   </OBJECT>
 </EXT>

@@ -1,16 +1,23 @@
 tosca_definitions_version: tosca_simple_yaml_1_3
 
 imports:
-  - file: MyrtusSWComponent.tosca
+  - file: .tosca
     namespace_uri: example.eu.myrtus.nodetypes
     namespace_prefix: MYRTUS-
+
 node_types:
-  nodetypes.MyrtusCameraFeed:
-    derived_from: example.eu.myrtus.nodetypes.MyrtusSWComponent
+  example.eu.myrtus.MyrtusCameraFeed:
     metadata:
       targetNamespace: "example.eu.myrtus.nodetypes"
       abstract: "false"
       final: "false"
+    properties:
+      latency:
+      	type: string
+      frequency:
+      	type: string
+      maxCpuUsage:
+      	type: string
     requirements:
       - faceDetectionService:
           capability: tosca.capabilities.Endpoint
@@ -18,5 +25,5 @@ node_types:
           occurrences: [ 1, 1 ]
     capabilities:
       WebService:
-        occurrences: [ , UNBOUNDED ]
+        occurrences: [ , -1 ]
         type: tosca.capabilities.Endpoint

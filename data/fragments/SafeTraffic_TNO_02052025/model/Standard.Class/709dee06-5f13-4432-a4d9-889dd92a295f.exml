@@ -187,7 +187,7 @@
           <ID name="dataIntegrity" mc="Standard.Attribute" uid="cf2827c5-0627-41ed-8f7d-8737f7ec173f"/>
           <ATTRIBUTES>
             <ATT name="TypeConstraint"></ATT>
-            <ATT name="Value"><![CDATA[High]]></ATT>
+            <ATT name="Value"><![CDATA[Medium]]></ATT>
             <ATT name="TargetIsClass">false</ATT>
             <ATT name="Changeable">AccesNone</ATT>
             <ATT name="IsDerived">false</ATT>

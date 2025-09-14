@@ -1,10 +1,13 @@
 tosca_definitions_version: tosca_simple_yaml_1_3
 
+imports:
+  - file: .tosca
+    namespace_uri: example.eu.myrtus.nodetypes
+    namespace_prefix: MYRTUS-
 
 node_types:
-  nodetypes.MyrtusSWComponent:
+  example.eu.myrtus.MyrtusSWComponent:
     description: This is an example of a specialization made to represent Myrtus SW components. This component assumes the SW modules are containerized in Docker containers.
-    derived_from: tosca.nodes.SoftwareComponent
     metadata:
       targetNamespace: "example.eu.myrtus.nodetypes"
       abstract: "false"
@@ -23,8 +26,8 @@ node_types:
       - connects:
           capability: tosca.capabilities.Endpoint
           relationship: tosca.relationships.connectsTo
-          occurrences: [ 0, UNBOUNDED ]
+          occurrences: [ 0, -1 ]
     capabilities:
       service:
-        occurrences: [ 0, UNBOUNDED ]
+        occurrences: [ 0, -1 ]
         type: tosca.capabilities.Endpoint

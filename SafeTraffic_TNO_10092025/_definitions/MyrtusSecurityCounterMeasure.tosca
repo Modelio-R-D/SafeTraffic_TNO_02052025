@@ -1,0 +1,17 @@
+tosca_definitions_version: tosca_simple_yaml_1_3
+
+imports:
+  - file: .tosca
+    namespace_uri: example.eu.myrtus.nodetypes
+    namespace_prefix: MYRTUS-
+
+node_types:
+  example.eu.myrtus.MyrtusSecurityCounterMeasure:
+    description: Software component providing security countermeasures
+    metadata:
+      targetNamespace: "example.eu.myrtus.nodetypes"
+      abstract: "false"
+      final: "false"
+    properties:
+      securityLevel:
+      	type: string

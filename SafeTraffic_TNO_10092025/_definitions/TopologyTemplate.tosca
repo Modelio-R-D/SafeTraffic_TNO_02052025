@@ -1,0 +1,221 @@
+tosca_definitions_version: tosca_simple_yaml_1_3
+
+metadata:
+    name: "TrafficApplication"
+    targetNamespace: "example.eu.myrtus.servicetemplates"
+imports:
+  - file: MyrtusCameraFeed.tosca
+    namespace_uri: example.eu.myrtus.nodetypes
+    namespace_prefix: MYRTUS-
+  - file: MyrtusSecurityCounterMeasure.tosca
+    namespace_uri: example.eu.myrtus.nodetypes
+    namespace_prefix: MYRTUS-
+  - file: Myrtus-Compute.tosca
+    namespace_uri: example.eu.myrtus.nodetypes
+    namespace_prefix: MYRTUS-
+  - file: MyrtusSWComponent.tosca
+    namespace_uri: example.eu.myrtus.nodetypes
+    namespace_prefix: MYRTUS-
+
+topology_template:
+  node_templates:
+    MultisensorMerger:
+      type: example.eu.myrtus.nodetypes.MyrtusSWComponent
+      metadata:
+        dataSensitivity: "Medium"
+        dataIntegrity: "High"
+      properties:
+        dockerImage: "ci.hesi.energy:5000/myrtus/multi_sensor_merger"
+        port: "5557"
+      requirements:
+        - connects:
+           node: SensorTracker
+           relationship: con_ConnectsTo_1
+           capability: service
+        - host:
+           node: Myrtus-Compute_0
+           relationship: con_HostedOn_1
+           capability: host
+    MapMatcher:
+      type: example.eu.myrtus.nodetypes.MyrtusSWComponent
+      metadata:
+        dataSensitivity: "Medium"
+        dataIntegrity: "High"
+      properties:
+        dockerImage: "ci.hesi.energy:5000/myrtus/map-matcher"
+        port: "5557"
+      requirements:
+        - host:
+           node: Myrtus-Compute_0
+           relationship: con_HostedOn_2
+           capability: host
+    Myrtus-Compute_0:
+      type: example.eu.myrtus.nodetypes.Myrtus-Compute
+    SensorTracker:
+      type: example.eu.myrtus.nodetypes.MyrtusSWComponent
+      metadata:
+        onnxSpecFile: ""
+        tensorFlowLiteSpec: ""
+        dataIntegrity: "High"
+        dataSensitivity: "Medium"
+      properties:
+        dockerImage: "ci.hesi.energy:5000/myrtus/sensor_tracker"
+        port: "5557"
+      requirements:
+        - host:
+           node: Myrtus-Compute_0
+           relationship: con_HostedOn_7
+           capability: host
+        - connects:
+           node: MyrtusCameraFeed
+           relationship: con_ConnectsTo_0
+           capability: WebService
+    RedLightDetection:
+      type: example.eu.myrtus.nodetypes.MyrtusSWComponent
+      metadata:
+        dataSensitivity: "Medium"
+        dataIntegrity: "High"
+      properties:
+        dockerImage: "ci.hesi.energy:5000/myrtus/sensor_tracker"
+        port: "5557"
+      requirements:
+        - host:
+           node: Myrtus-Compute_0
+           relationship: con_HostedOn_5
+           capability: host
+    CollisionPredictor:
+      type: example.eu.myrtus.nodetypes.MyrtusSWComponent
+      metadata:
+        dataIntegrity: "High"
+        dataSensitivity: "Medium"
+      properties:
+        dockerImage: "ci.hesi.energy:5000/myrtus/collision_predictor"
+        port: "5557"
+      requirements:
+        - host:
+           node: Myrtus-Compute_0
+           relationship: con_HostedOn_4
+           capability: host
+    MyrtusCameraFeed:
+      type: example.eu.myrtus.nodetypes.MyrtusCameraFeed
+      metadata:
+        dataSensitivity: "High"
+        dataIntegrity: "High"
+      properties:
+        latency: "100ms"
+        frequency-FPS: "30fps"
+        maxCpuUsage: "0.8"
+        maxMemoryUsage: "0.8"
+    IllegalTrajectoryDetection:
+      type: example.eu.myrtus.nodetypes.MyrtusSWComponent
+      metadata:
+        dataSensitivity: "High"
+        dataIntegrity: "Medium"
+      properties:
+        dockerImage: "ci.hesi.energy:5000/myrtus/illegal_trajectory_detection"
+        port: "5557"
+      requirements:
+        - host:
+           node: Myrtus-Compute_0
+           relationship: con_HostedOn_3
+           capability: host
+    EncryptionDecryption:
+      type: example.eu.myrtus.nodetypes.MyrtusSecurityCounterMeasure
+      properties:
+        securityLevel: ""
+    KeyExchangeMechanism:
+      type: example.eu.myrtus.nodetypes.MyrtusSecurityCounterMeasure
+      properties:
+        securityLevel: ""
+  relationship_templates:
+    con_HostedOn_1:
+      type: hostedOn
+    con_HostedOn_2:
+      type: hostedOn
+    con_HostedOn_7:
+      type: hostedOn
+    con_HostedOn_5:
+      type: hostedOn
+    con_HostedOn_4:
+      type: hostedOn
+    con_HostedOn_3:
+      type: hostedOn
+    con_ConnectsTo_1:
+      type: connectsTo
+    con_ConnectsTo_2:
+      type: connectsTo
+    con_AttachesTo_2:
+      type: attachesTo
+    con_ConnectsTo_4:
+      type: connectsTo
+    con_ConnectsTo_0:
+      type: connectsTo
+    con_AttachesTo_1:
+      type: attachesTo
+    con_AttachesTo_0:
+      type: attachesTo
+    con_ConnectsTo_3:
+      type: connectsTo
+  policies:
+      high_cpu_utilization_on_camera:
+        type: tosca.policies.Placement
+        description: Edge devices SHOULD maintain computational resource (CPU, GPU) utilization below 70% to ensure adequate headroom for handling unexpected traffic spikes or system events.
+        targets: [Myrtus-Compute_0]
+        triggers:
+          high_cpu_utilization_on_camera_trigger:
+            description: Edge devices SHOULD maintain computational resource (CPU, GPU) utilization below 70% to ensure adequate headroom for handling unexpected traffic spikes or system events.
+            condition: 'for camera in targets: camera.cpu_utilization > edge_high_cpu_threshold'
+            action: 'migrate: object_detection_service target: fog_node_1'
+      high_cpu_utilization_on_fog:
+        type: tosca.policies.Performance
+        description: Edge devices SHOULD maintain computational resource (CPU, GPU) utilization below 60% to ensure adequate headroom for handling unexpected traffic spikes or system events.
+        targets: [Myrtus-Compute_0]
+        triggers:
+          high_cpu_utilization_on_fog_trigger:
+            description: Edge devices SHOULD maintain computational resource (CPU, GPU) utilization below 60% to ensure adequate headroom for handling unexpected traffic spikes or system events.
+            condition: 'for fog_node in targets: fog_node.cpu_utilization > fog_high_cpu_threshold'
+            action: 'migrate: object_detection_service target: cloud_instance_1'
+      edge_low_power_mode:
+        type: tosca.policies.Performance
+        description: This policy manages an edge device&#x27;s operational mode by adjusting its camera frame rate. It activates a low power mode (setting frame_rate to 10 FPS) when the time is between 1:00 AM and 5:00 AM, and the average 15-minute traffic density is below a specified low threshold. Otherwise, the frame rate is maintained at 30 FPS.
+        targets: [Myrtus-Compute_0]
+        triggers:
+          edge_low_power_mode_trigger:
+            description: This trigger manages an edge device&#x27;s operational mode by adjusting its camera frame rate. It activates a low power mode (setting frame_rate to 10 FPS) when the time is between 1:00 AM and 5:00 AM, and the average 15-minute traffic density is below a specified low threshold. Otherwise, the frame rate is maintained at 30 FPS.
+            condition: 'datetime.datetime.now().time() >= datetime.time(1, 0) and datetime.datetime.now().time() <= datetime.time(5, 0) and average_traffic_density_15min < low_traffic_threshold_15min'
+            action: 'frame_rate: 10 else frame_rate: 30'
+      high_traffic_scaling:
+        type: tosca.policies.Scaling
+        description: This policy initiates a scaling action for cloud_server_1. It triggers a scale-up event (scaling by 1 unit) when the average traffic density over a 15-minute period exceeds a predefined high traffic threshold.
+        targets: [Myrtus-Compute_0]
+        triggers:
+          high_traffic_scaling_trigger:
+            description: This trigger initiates a scaling action for cloud_server_1. It triggers a scale-up event (scaling by 1 unit) when the average traffic density over a 15-minute period exceeds a predefined high traffic threshold.
+            condition: 'average_traffic_density_15min > high_traffic_threshold_15min'
+            action: 'scale_up: 1 target: cloud_server_1'
+      low_traffic_scaling:
+        type: tosca.policies.Scaling
+        description: This policy initiates a scaling action for cloud_server_1. It triggers a scale-down event (scaling by 1 unit) when the average traffic density over a 15-minute period falls below a predefined low traffic threshold.
+        targets: [Myrtus-Compute_0]
+        triggers:
+          low_traffic_scaling_trigger:
+            description: This trigger initiates a scaling action for cloud_server_1. It triggers a scale-down event (scaling by 1 unit) when the average traffic density over a 15-minute period falls below a predefined low traffic threshold.
+            condition: 'average_traffic_density_15min < low_traffic_threshold_15min'
+            action: 'scale_down: 1 target: cloud_server_1'
+      camera_latency:
+        type: tosca.policies.Performance
+        description: Cameras should send frame rates under 200ms to other nodes in the topology
+        targets: [Myrtus-Compute_0]
+        triggers:
+          camera_latency_trigger:
+            description: Ensure cameras send frame rates under 200ms to other nodes.
+            condition: 'camera_latency > 200'
+            action: 'configure CameraNode: frame_rate: 10'
+      warning_delivery_delay:
+        type: tosca.policies.Performance
+        description: Delay for warning users (drivers, vrus, etc) should be within 500ms of detected dangerous event
+        targets: [CollisionPredictor, RedLightDetection, IllegalTrajectoryDetection]
+        triggers:
+          warning_delivery_delay_trigger:
+            condition: 'warning_delivery_delay_ms > 500'
+            action: 'configure WarningDeliveryService: priority: high'

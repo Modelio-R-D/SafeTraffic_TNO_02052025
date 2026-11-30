@@ -156,8 +156,7 @@
         <OBJECT>
           <ID name="" mc="Infrastructure.Note" uid="b7ca763b-0350-44c9-bed0-9d75d2727fb2"/>
           <ATTRIBUTES>
-            <ATT name="Content"><![CDATA[Key exchange mechanisms
-]]></ATT>
+            <ATT name="Content"><![CDATA[Key exchange mechanisms]]></ATT>
             <ATT name="MimeType"></ATT>
             <ATT name="Name"></ATT>
             <ATT name="status">1970354901745664</ATT>

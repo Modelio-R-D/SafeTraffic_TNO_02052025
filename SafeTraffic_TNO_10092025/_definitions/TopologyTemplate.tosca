@@ -3,19 +3,6 @@ tosca_definitions_version: tosca_simple_yaml_1_3
 metadata:
     name: "TrafficApplication"
     targetNamespace: "example.eu.myrtus.servicetemplates"
-imports:
-  - file: MyrtusCameraFeed.tosca
-    namespace_uri: example.eu.myrtus.nodetypes
-    namespace_prefix: MYRTUS-
-  - file: MyrtusSecurityCounterMeasure.tosca
-    namespace_uri: example.eu.myrtus.nodetypes
-    namespace_prefix: MYRTUS-
-  - file: Myrtus-Compute.tosca
-    namespace_uri: example.eu.myrtus.nodetypes
-    namespace_prefix: MYRTUS-
-  - file: MyrtusSWComponent.tosca
-    namespace_uri: example.eu.myrtus.nodetypes
-    namespace_prefix: MYRTUS-
 
 topology_template:
   node_templates:
@@ -51,11 +38,14 @@ topology_template:
            capability: host
     Myrtus-Compute_0:
       type: example.eu.myrtus.nodetypes.Myrtus-Compute
+      metadata:
+        throughputLevel: "Medium"
+        energyConsumptionLevel: "Medium"
     SensorTracker:
       type: example.eu.myrtus.nodetypes.MyrtusSWComponent
       metadata:
-        onnxSpecFile: ""
-        tensorFlowLiteSpec: ""
+        onnxSpecFile: "demo.onnx"
+        tensorFlowLiteSpec: "demo.tflite"
         dataIntegrity: "High"
         dataSensitivity: "Medium"
       properties:
@@ -127,6 +117,14 @@ topology_template:
       type: example.eu.myrtus.nodetypes.MyrtusSecurityCounterMeasure
       properties:
         securityLevel: ""
+    DigitalSignature:
+      type: example.eu.myrtus.nodetypes.MyrtusSecurityCounterMeasure
+      properties:
+        securityLevel: ""
+    Hash:
+      type: example.eu.myrtus.nodetypes.MyrtusSecurityCounterMeasure
+      properties:
+        securityLevel: ""
   relationship_templates:
     con_HostedOn_1:
       type: hostedOn
@@ -146,6 +144,10 @@ topology_template:
       type: connectsTo
     con_AttachesTo_2:
       type: attachesTo
+    con_AttachesTo_2:
+      type: attachesTo
+    con_AttachesTo_2:
+      type: attachesTo
     con_ConnectsTo_4:
       type: connectsTo
     con_ConnectsTo_0:
@@ -153,6 +155,14 @@ topology_template:
     con_AttachesTo_1:
       type: attachesTo
     con_AttachesTo_0:
+      type: attachesTo
+    con_AttachesTo_1:
+      type: attachesTo
+    con_AttachesTo_4:
+      type: attachesTo
+    con_AttachesTo_1:
+      type: attachesTo
+    con_AttachesTo_3:
       type: attachesTo
     con_ConnectsTo_3:
       type: connectsTo

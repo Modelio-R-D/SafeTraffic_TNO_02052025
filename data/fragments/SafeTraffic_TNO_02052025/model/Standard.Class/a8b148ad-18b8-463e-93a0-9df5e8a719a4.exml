@@ -20,7 +20,7 @@
           <ID name="onnxSpecFile" mc="Standard.Attribute" uid="dd7128f0-5751-49d2-a363-51b4fecc9778"/>
           <ATTRIBUTES>
             <ATT name="TypeConstraint"></ATT>
-            <ATT name="Value"></ATT>
+            <ATT name="Value"><![CDATA[demo.onnx]]></ATT>
             <ATT name="TargetIsClass">false</ATT>
             <ATT name="Changeable">AccesNone</ATT>
             <ATT name="IsDerived">false</ATT>
@@ -47,7 +47,7 @@
           <ID name="tensorFlowLiteSpec" mc="Standard.Attribute" uid="f06189c7-a7ab-430d-a2cf-913c0d5bb9ad"/>
           <ATTRIBUTES>
             <ATT name="TypeConstraint"></ATT>
-            <ATT name="Value"></ATT>
+            <ATT name="Value"><![CDATA[demo.tflite]]></ATT>
             <ATT name="TargetIsClass">false</ATT>
             <ATT name="Changeable">AccesNone</ATT>
             <ATT name="IsDerived">false</ATT>
@@ -230,7 +230,9 @@
           </ATTRIBUTES>
           <DEPENDENCIES>
             <LINK relation="Type">
-              <FOREIGNID name="string" mc="Standard.DataType" uid="00000004-0000-000d-0000-000000000000"/>
+              <REFOBJ>
+                <ID name="DataIntegrityLevel" mc="Standard.Enumeration" uid="b1a62c14-0495-4541-9099-78cbe4d6b7ea"/>
+              </REFOBJ>
             </LINK>
             <LINK relation="Extension">
               <FOREIGNID name="Metadata" mc="Infrastructure.Stereotype" uid="d0b4eda0-d876-4c48-8bc7-604458678120"/>
@@ -257,7 +259,9 @@
           </ATTRIBUTES>
           <DEPENDENCIES>
             <LINK relation="Type">
-              <FOREIGNID name="string" mc="Standard.DataType" uid="00000004-0000-000d-0000-000000000000"/>
+              <REFOBJ>
+                <ID name="DataSensitivityLevel" mc="Standard.Enumeration" uid="31b16389-fd56-42b7-872b-14df24cfd980"/>
+              </REFOBJ>
             </LINK>
             <LINK relation="Extension">
               <FOREIGNID name="Metadata" mc="Infrastructure.Stereotype" uid="d0b4eda0-d876-4c48-8bc7-604458678120"/>

@@ -1,0 +1,21 @@
+<?xml version="1.0" ?>
+<!--GENERATED FILE, PLEASE DO NOT EDIT!!!--><EXT object="Threat Model" version="4">
+  <OBJECT>
+    <ID name="Threat Model" mc="Standard.Package" uid="5522335e-16df-44f4-a46f-2dad006efbdd"/>
+    <PID name="UML-BPMN" mc="Standard.Project" uid="c21d9186-901c-444f-b828-aab815dc56f6"/>
+    <ATTRIBUTES>
+      <ATT name="IsInstantiable">false</ATT>
+      <ATT name="IsAbstract">false</ATT>
+      <ATT name="IsLeaf">false</ATT>
+      <ATT name="IsRoot">false</ATT>
+      <ATT name="Visibility">Public</ATT>
+      <ATT name="Name"><![CDATA[Threat Model]]></ATT>
+      <ATT name="status">1970354901745664</ATT>
+    </ATTRIBUTES>
+    <DEPENDENCIES>
+      <COMP relation="OwnedElement">
+        <COMPID name="Disruption of traffic flow at intersection due to cyberattack" mc="Standard.Class" uid="91e70b42-b9bc-4bc8-b0a5-9170a8c7458c"/>
+      </COMP>
+    </DEPENDENCIES>
+  </OBJECT>
+</EXT>

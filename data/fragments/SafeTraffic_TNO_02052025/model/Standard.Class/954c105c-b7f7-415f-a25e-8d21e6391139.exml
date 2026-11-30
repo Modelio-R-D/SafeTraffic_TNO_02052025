@@ -176,7 +176,9 @@
           </ATTRIBUTES>
           <DEPENDENCIES>
             <LINK relation="Type">
-              <FOREIGNID name="string" mc="Standard.DataType" uid="00000004-0000-000d-0000-000000000000"/>
+              <REFOBJ>
+                <ID name="DataSensitivityLevel" mc="Standard.Enumeration" uid="31b16389-fd56-42b7-872b-14df24cfd980"/>
+              </REFOBJ>
             </LINK>
             <LINK relation="Extension">
               <FOREIGNID name="Metadata" mc="Infrastructure.Stereotype" uid="d0b4eda0-d876-4c48-8bc7-604458678120"/>
@@ -203,7 +205,9 @@
           </ATTRIBUTES>
           <DEPENDENCIES>
             <LINK relation="Type">
-              <FOREIGNID name="string" mc="Standard.DataType" uid="00000004-0000-000d-0000-000000000000"/>
+              <REFOBJ>
+                <ID name="DataIntegrityLevel" mc="Standard.Enumeration" uid="b1a62c14-0495-4541-9099-78cbe4d6b7ea"/>
+              </REFOBJ>
             </LINK>
             <LINK relation="Extension">
               <FOREIGNID name="Metadata" mc="Infrastructure.Stereotype" uid="d0b4eda0-d876-4c48-8bc7-604458678120"/>

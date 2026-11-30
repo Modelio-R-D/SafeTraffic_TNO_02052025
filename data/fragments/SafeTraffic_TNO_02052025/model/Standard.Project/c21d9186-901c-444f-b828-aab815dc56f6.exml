@@ -11,6 +11,7 @@
     <DEPENDENCIES>
       <COMP relation="Model">
         <COMPID name="example.eu.myrtus" mc="Standard.Package" uid="514e962c-6dae-48bf-8710-7f5942700c5b"/>
+        <COMPID name="Threat Model" mc="Standard.Package" uid="5522335e-16df-44f4-a46f-2dad006efbdd"/>
       </COMP>
       <COMP relation="DiagramRoot">
         <COMPID name="User folders" mc="Infrastructure.DiagramSet" uid="5886cefd-597b-4578-8355-1a4e633fc481"/>

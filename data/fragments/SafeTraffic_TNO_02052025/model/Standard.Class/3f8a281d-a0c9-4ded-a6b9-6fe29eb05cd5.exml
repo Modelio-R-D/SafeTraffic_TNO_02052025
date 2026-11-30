@@ -106,7 +106,7 @@
           <ID name="afe2c9ed-9fab-4a53-a2d2-b52d849d0799" mc="Infrastructure.TypedPropertyTable" uid="8a78ba2d-3daf-474a-8158-eb7b17a4377d"/>
           <ATTRIBUTES>
             <ATT name="Name"><![CDATA[afe2c9ed-9fab-4a53-a2d2-b52d849d0799]]></ATT>
-            <ATT name="Content"><![CDATA[#Thu Jul 31 12:26:27 CEST 2025
+            <ATT name="Content"><![CDATA[#Thu Apr 23 17:36:15 CEST 2026
 description=Edge devices SHOULD maintain computational resource (CPU, GPU) utilization below 70% to ensure adequate headroom for handling unexpected traffic spikes or system events.
 ]]></ATT>
             <ATT name="status">1970354901745664</ATT>

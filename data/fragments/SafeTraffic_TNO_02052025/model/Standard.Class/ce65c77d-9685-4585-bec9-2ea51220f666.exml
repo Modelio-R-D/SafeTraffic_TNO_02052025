@@ -82,7 +82,169 @@
         <COMPID name="IllegalTrajectoryDetection" mc="Standard.Class" uid="709dee06-5f13-4432-a4d9-889dd92a295f"/>
         <COMPID name="EncryptionDecryption" mc="Standard.Class" uid="850094ee-4e8d-4a7c-bfd3-bfef006fb07a"/>
         <COMPID name="KeyExchangeMechanism" mc="Standard.Class" uid="9555b10a-d6b4-4eb2-b3e1-0d01e06c2579"/>
+        <COMPID name="DigitalSignature" mc="Standard.Class" uid="4b4dfb3b-4bd7-424d-8102-eeb834b5f74d"/>
         <COMPID name="Policies" mc="Standard.Class" uid="67d26e09-b2d7-4bcc-a864-9838ae78602e"/>
+        <OBJECT>
+          <ID name="DataIntegrityLevel" mc="Standard.Enumeration" uid="b1a62c14-0495-4541-9099-78cbe4d6b7ea"/>
+          <ATTRIBUTES>
+            <ATT name="IsElementary">true</ATT>
+            <ATT name="IsAbstract">false</ATT>
+            <ATT name="IsLeaf">false</ATT>
+            <ATT name="IsRoot">false</ATT>
+            <ATT name="Visibility">Public</ATT>
+            <ATT name="Name"><![CDATA[DataIntegrityLevel]]></ATT>
+            <ATT name="status">1970354901745664</ATT>
+          </ATTRIBUTES>
+          <DEPENDENCIES>
+            <COMP relation="Value">
+              <OBJECT>
+                <ID name="low" mc="Standard.EnumerationLiteral" uid="e96b72f3-aa8d-4b03-b893-703bf74c7488"/>
+                <ATTRIBUTES>
+                  <ATT name="Name"><![CDATA[low]]></ATT>
+                  <ATT name="status">1970354901745664</ATT>
+                </ATTRIBUTES>
+                <DEPENDENCIES></DEPENDENCIES>
+              </OBJECT>
+              <OBJECT>
+                <ID name="medium" mc="Standard.EnumerationLiteral" uid="5000cfb8-d247-4d90-8f0c-9fb56fd39d3f"/>
+                <ATTRIBUTES>
+                  <ATT name="Name"><![CDATA[medium]]></ATT>
+                  <ATT name="status">1970354901745664</ATT>
+                </ATTRIBUTES>
+                <DEPENDENCIES></DEPENDENCIES>
+              </OBJECT>
+              <OBJECT>
+                <ID name="high" mc="Standard.EnumerationLiteral" uid="e8bbf137-65b8-4a8f-a3ef-2083c30c7114"/>
+                <ATTRIBUTES>
+                  <ATT name="Name"><![CDATA[high]]></ATT>
+                  <ATT name="status">1970354901745664</ATT>
+                </ATTRIBUTES>
+                <DEPENDENCIES></DEPENDENCIES>
+              </OBJECT>
+            </COMP>
+          </DEPENDENCIES>
+        </OBJECT>
+        <OBJECT>
+          <ID name="DataSensitivityLevel" mc="Standard.Enumeration" uid="31b16389-fd56-42b7-872b-14df24cfd980"/>
+          <ATTRIBUTES>
+            <ATT name="IsElementary">true</ATT>
+            <ATT name="IsAbstract">false</ATT>
+            <ATT name="IsLeaf">false</ATT>
+            <ATT name="IsRoot">false</ATT>
+            <ATT name="Visibility">Public</ATT>
+            <ATT name="Name"><![CDATA[DataSensitivityLevel]]></ATT>
+            <ATT name="status">1970354901745664</ATT>
+          </ATTRIBUTES>
+          <DEPENDENCIES>
+            <COMP relation="Value">
+              <OBJECT>
+                <ID name="low" mc="Standard.EnumerationLiteral" uid="00141069-ece6-48f6-9c5d-4e2ed7d01168"/>
+                <ATTRIBUTES>
+                  <ATT name="Name"><![CDATA[low]]></ATT>
+                  <ATT name="status">1970354901745664</ATT>
+                </ATTRIBUTES>
+                <DEPENDENCIES></DEPENDENCIES>
+              </OBJECT>
+              <OBJECT>
+                <ID name="medium" mc="Standard.EnumerationLiteral" uid="24f6741b-f9c5-49a3-b837-c6de9c4fd135"/>
+                <ATTRIBUTES>
+                  <ATT name="Name"><![CDATA[medium]]></ATT>
+                  <ATT name="status">1970354901745664</ATT>
+                </ATTRIBUTES>
+                <DEPENDENCIES></DEPENDENCIES>
+              </OBJECT>
+              <OBJECT>
+                <ID name="high" mc="Standard.EnumerationLiteral" uid="9aa58a78-264c-4d9b-82a2-1dc163b5049a"/>
+                <ATTRIBUTES>
+                  <ATT name="Name"><![CDATA[high]]></ATT>
+                  <ATT name="status">1970354901745664</ATT>
+                </ATTRIBUTES>
+                <DEPENDENCIES></DEPENDENCIES>
+              </OBJECT>
+            </COMP>
+          </DEPENDENCIES>
+        </OBJECT>
+        <COMPID name="Hash" mc="Standard.Class" uid="f3807d85-d20d-47d6-8ee8-f98d6abdc342"/>
+        <OBJECT>
+          <ID name="ThroughputLevel" mc="Standard.Enumeration" uid="9f055abe-dbe2-474e-8e4d-781854777b4a"/>
+          <ATTRIBUTES>
+            <ATT name="IsElementary">true</ATT>
+            <ATT name="IsAbstract">false</ATT>
+            <ATT name="IsLeaf">false</ATT>
+            <ATT name="IsRoot">false</ATT>
+            <ATT name="Visibility">Public</ATT>
+            <ATT name="Name"><![CDATA[ThroughputLevel]]></ATT>
+            <ATT name="status">1970354901745664</ATT>
+          </ATTRIBUTES>
+          <DEPENDENCIES>
+            <COMP relation="Value">
+              <OBJECT>
+                <ID name="low" mc="Standard.EnumerationLiteral" uid="810516eb-7496-426d-80f0-dcf108ce52d4"/>
+                <ATTRIBUTES>
+                  <ATT name="Name"><![CDATA[low]]></ATT>
+                  <ATT name="status">1970354901745664</ATT>
+                </ATTRIBUTES>
+                <DEPENDENCIES></DEPENDENCIES>
+              </OBJECT>
+              <OBJECT>
+                <ID name="medium" mc="Standard.EnumerationLiteral" uid="ceee3673-eeb0-474c-9100-5b578d6a1a95"/>
+                <ATTRIBUTES>
+                  <ATT name="Name"><![CDATA[medium]]></ATT>
+                  <ATT name="status">1970354901745664</ATT>
+                </ATTRIBUTES>
+                <DEPENDENCIES></DEPENDENCIES>
+              </OBJECT>
+              <OBJECT>
+                <ID name="high" mc="Standard.EnumerationLiteral" uid="b1835ba2-c8ce-4fc6-8be4-3507f694ae51"/>
+                <ATTRIBUTES>
+                  <ATT name="Name"><![CDATA[high]]></ATT>
+                  <ATT name="status">1970354901745664</ATT>
+                </ATTRIBUTES>
+                <DEPENDENCIES></DEPENDENCIES>
+              </OBJECT>
+            </COMP>
+          </DEPENDENCIES>
+        </OBJECT>
+        <OBJECT>
+          <ID name="EnergyConsumptionLevel" mc="Standard.Enumeration" uid="855a1d2b-f5ea-428e-913a-69349fd6e555"/>
+          <ATTRIBUTES>
+            <ATT name="IsElementary">true</ATT>
+            <ATT name="IsAbstract">false</ATT>
+            <ATT name="IsLeaf">false</ATT>
+            <ATT name="IsRoot">false</ATT>
+            <ATT name="Visibility">Public</ATT>
+            <ATT name="Name"><![CDATA[EnergyConsumptionLevel]]></ATT>
+            <ATT name="status">1970354901745664</ATT>
+          </ATTRIBUTES>
+          <DEPENDENCIES>
+            <COMP relation="Value">
+              <OBJECT>
+                <ID name="low" mc="Standard.EnumerationLiteral" uid="63be1016-6b48-4f8e-9837-0cfd66ab4393"/>
+                <ATTRIBUTES>
+                  <ATT name="Name"><![CDATA[low]]></ATT>
+                  <ATT name="status">1970354901745664</ATT>
+                </ATTRIBUTES>
+                <DEPENDENCIES></DEPENDENCIES>
+              </OBJECT>
+              <OBJECT>
+                <ID name="medium" mc="Standard.EnumerationLiteral" uid="d737a9eb-79d1-426d-a9d2-cc4dabd9268f"/>
+                <ATTRIBUTES>
+                  <ATT name="Name"><![CDATA[medium]]></ATT>
+                  <ATT name="status">1970354901745664</ATT>
+                </ATTRIBUTES>
+                <DEPENDENCIES></DEPENDENCIES>
+              </OBJECT>
+              <OBJECT>
+                <ID name="high" mc="Standard.EnumerationLiteral" uid="89d34bc6-a9c4-4e27-9cce-5c623401fef5"/>
+                <ATTRIBUTES>
+                  <ATT name="Name"><![CDATA[high]]></ATT>
+                  <ATT name="status">1970354901745664</ATT>
+                </ATTRIBUTES>
+                <DEPENDENCIES></DEPENDENCIES>
+              </OBJECT>
+            </COMP>
+          </DEPENDENCIES>
+        </OBJECT>
       </COMP>
       <LINK relation="Extension">
         <FOREIGNID name="TTopologyTemplate" mc="Infrastructure.Stereotype" uid="a52f433c-cf19-4033-99c2-81b4af708744"/>

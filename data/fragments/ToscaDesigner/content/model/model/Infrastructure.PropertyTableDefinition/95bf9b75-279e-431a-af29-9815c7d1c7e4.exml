@@ -23,7 +23,7 @@
             </LINK>
             <COMP relation="Descriptor">
               <OBJECT>
-                <ID name="" mc="Infrastructure.Note" uid="cc3bbb09-1bc7-419f-9d70-05b9cb7f67a5"/>
+                <ID name="" mc="Infrastructure.Note" uid="6fe7b226-5de7-45d7-9589-19608bc06111"/>
                 <ATTRIBUTES>
                   <ATT name="Content"><![CDATA[%propertydefinition.TExtensibleElementsTable.metadata.description]]></ATT>
                   <ATT name="MimeType"><![CDATA[text/plain]]></ATT>

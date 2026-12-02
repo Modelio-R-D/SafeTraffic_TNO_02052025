@@ -23,7 +23,7 @@
             </LINK>
             <COMP relation="Descriptor">
               <OBJECT>
-                <ID name="" mc="Infrastructure.Note" uid="e1ae8cd1-529a-442d-936c-d0394b476450"/>
+                <ID name="" mc="Infrastructure.Note" uid="19cbfc43-5931-488c-8da1-92f1b154dc55"/>
                 <ATTRIBUTES>
                   <ATT name="Content"><![CDATA[%propertydefinition.TRequirementRefTable.name.description]]></ATT>
                   <ATT name="MimeType"><![CDATA[text/plain]]></ATT>
@@ -53,7 +53,7 @@
             </LINK>
             <COMP relation="Descriptor">
               <OBJECT>
-                <ID name="" mc="Infrastructure.Note" uid="35bf1ef6-fb7e-4e23-be94-5f35ce6174b1"/>
+                <ID name="" mc="Infrastructure.Note" uid="e7cd8344-bbce-4bff-af20-3252d4306741"/>
                 <ATTRIBUTES>
                   <ATT name="Content"><![CDATA[%propertydefinition.TRequirementRefTable.ref.description]]></ATT>
                   <ATT name="MimeType"><![CDATA[text/plain]]></ATT>

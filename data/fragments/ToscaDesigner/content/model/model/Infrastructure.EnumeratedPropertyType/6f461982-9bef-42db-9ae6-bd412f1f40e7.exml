@@ -1,7 +1,7 @@
 <?xml version="1.0" ?>
 <!--GENERATED FILE, PLEASE DO NOT EDIT!!!--><EXT object="ToscaVersion" version="4">
   <OBJECT>
-    <ID name="ToscaVersion" mc="Infrastructure.EnumeratedPropertyType" uid="d99808f9-6476-40c1-b869-b8255de26e25"/>
+    <ID name="ToscaVersion" mc="Infrastructure.EnumeratedPropertyType" uid="6f461982-9bef-42db-9ae6-bd412f1f40e7"/>
     <PID name="ToscaDesigner" mc="Infrastructure.ModuleComponent" uid="942db9f9-6869-472c-b269-9ca7ec36a014"/>
     <ATTRIBUTES>
       <ATT name="BaseType">String</ATT>
@@ -11,7 +11,7 @@
     <DEPENDENCIES>
       <COMP relation="Litteral">
         <OBJECT>
-          <ID name="1.3" mc="Infrastructure.PropertyEnumerationLitteral" uid="479f0ed7-41f6-453d-9634-e8080f41444d"/>
+          <ID name="1.3" mc="Infrastructure.PropertyEnumerationLitteral" uid="6a9c1a5f-eb5f-44e4-b7bb-f9e0e9dc0143"/>
           <ATTRIBUTES>
             <ATT name="Name"><![CDATA[1.3]]></ATT>
             <ATT name="status">1970354901745664</ATT>
@@ -19,7 +19,7 @@
           <DEPENDENCIES></DEPENDENCIES>
         </OBJECT>
         <OBJECT>
-          <ID name="2.0" mc="Infrastructure.PropertyEnumerationLitteral" uid="16ac03b1-ebd3-414e-990f-cc1c606d1141"/>
+          <ID name="2.0" mc="Infrastructure.PropertyEnumerationLitteral" uid="c53535e7-2d92-4a7a-a614-8e9b750a11e3"/>
           <ATTRIBUTES>
             <ATT name="Name"><![CDATA[2.0]]></ATT>
             <ATT name="status">1970354901745664</ATT>

@@ -23,7 +23,7 @@
             </LINK>
             <COMP relation="Descriptor">
               <OBJECT>
-                <ID name="" mc="Infrastructure.Note" uid="d8b5cd4c-c0a7-43df-b1dc-95eec462eeec"/>
+                <ID name="" mc="Infrastructure.Note" uid="fbff4336-727f-4878-bb28-3bb8d9c4623a"/>
                 <ATTRIBUTES>
                   <ATT name="Content"><![CDATA[%propertydefinition.RelationshipOperationTypeTable.interfaceName.description]]></ATT>
                   <ATT name="MimeType"><![CDATA[text/plain]]></ATT>
@@ -53,7 +53,7 @@
             </LINK>
             <COMP relation="Descriptor">
               <OBJECT>
-                <ID name="" mc="Infrastructure.Note" uid="faed0db8-d9cb-4821-a12b-104b82ea4501"/>
+                <ID name="" mc="Infrastructure.Note" uid="37f20512-344f-4eb6-b32d-ec6b2e5f3d9a"/>
                 <ATTRIBUTES>
                   <ATT name="Content"><![CDATA[%propertydefinition.RelationshipOperationTypeTable.operationName.description]]></ATT>
                   <ATT name="MimeType"><![CDATA[text/plain]]></ATT>
@@ -83,7 +83,7 @@
             </LINK>
             <COMP relation="Descriptor">
               <OBJECT>
-                <ID name="" mc="Infrastructure.Note" uid="aa944005-c1ec-424b-8bd6-123b9dbeed0b"/>
+                <ID name="" mc="Infrastructure.Note" uid="c184ca00-55b0-4c33-b1aa-329488532555"/>
                 <ATTRIBUTES>
                   <ATT name="Content"><![CDATA[%propertydefinition.RelationshipOperationTypeTable.relationshipRef.description]]></ATT>
                   <ATT name="MimeType"><![CDATA[text/plain]]></ATT>

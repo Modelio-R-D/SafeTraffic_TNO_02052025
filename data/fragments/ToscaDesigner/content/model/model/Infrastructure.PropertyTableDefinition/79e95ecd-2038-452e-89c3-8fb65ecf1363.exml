@@ -23,7 +23,7 @@
             </LINK>
             <COMP relation="Descriptor">
               <OBJECT>
-                <ID name="" mc="Infrastructure.Note" uid="72ff5065-9d18-4506-b73d-45f46d8cc2c8"/>
+                <ID name="" mc="Infrastructure.Note" uid="ca5e8604-7a49-4c0f-863e-f38febad5a33"/>
                 <ATTRIBUTES>
                   <ATT name="Content"><![CDATA[%propertydefinition.TriggerTable.description.description]]></ATT>
                   <ATT name="MimeType"><![CDATA[text/plain]]></ATT>
@@ -53,7 +53,7 @@
             </LINK>
             <COMP relation="Descriptor">
               <OBJECT>
-                <ID name="" mc="Infrastructure.Note" uid="184b580a-b28e-422a-9ce4-09bf36ca523b"/>
+                <ID name="" mc="Infrastructure.Note" uid="c3947749-58bc-4b2d-9d00-a127d8a0fc68"/>
                 <ATTRIBUTES>
                   <ATT name="Content"><![CDATA[%propertydefinition.TriggerTable.event.description]]></ATT>
                   <ATT name="MimeType"><![CDATA[text/plain]]></ATT>
@@ -83,7 +83,7 @@
             </LINK>
             <COMP relation="Descriptor">
               <OBJECT>
-                <ID name="" mc="Infrastructure.Note" uid="30865bf2-68cd-4159-b420-dcfef28bb657"/>
+                <ID name="" mc="Infrastructure.Note" uid="203d9373-05d6-42b8-93a4-8c08c9b49a16"/>
                 <ATTRIBUTES>
                   <ATT name="Content"><![CDATA[%propertydefinition.TriggerTable.schedule.description]]></ATT>
                   <ATT name="MimeType"><![CDATA[text/plain]]></ATT>
@@ -113,7 +113,7 @@
             </LINK>
             <COMP relation="Descriptor">
               <OBJECT>
-                <ID name="" mc="Infrastructure.Note" uid="1015e3b4-71ce-4829-8389-34d034dd98bf"/>
+                <ID name="" mc="Infrastructure.Note" uid="cbd7a971-793d-4b06-9b0e-029efa9ff26f"/>
                 <ATTRIBUTES>
                   <ATT name="Content"><![CDATA[%propertydefinition.TriggerTable.target_filter.description]]></ATT>
                   <ATT name="MimeType"><![CDATA[text/plain]]></ATT>
@@ -143,7 +143,7 @@
             </LINK>
             <COMP relation="Descriptor">
               <OBJECT>
-                <ID name="" mc="Infrastructure.Note" uid="8ca4bec1-41ca-4f65-846d-bffb1f587375"/>
+                <ID name="" mc="Infrastructure.Note" uid="0793717f-7c91-4844-b354-1bd8882d930f"/>
                 <ATTRIBUTES>
                   <ATT name="Content"><![CDATA[%propertydefinition.TriggerTable.condition.description]]></ATT>
                   <ATT name="MimeType"><![CDATA[text/plain]]></ATT>
@@ -173,7 +173,7 @@
             </LINK>
             <COMP relation="Descriptor">
               <OBJECT>
-                <ID name="" mc="Infrastructure.Note" uid="7b936d1f-f3b1-4d4a-9975-69d9be56edb5"/>
+                <ID name="" mc="Infrastructure.Note" uid="6c7aa7e1-4d35-4881-a075-26bfe824bc48"/>
                 <ATTRIBUTES>
                   <ATT name="Content"><![CDATA[%propertydefinition.TriggerTable.action.description]]></ATT>
                   <ATT name="MimeType"><![CDATA[text/plain]]></ATT>

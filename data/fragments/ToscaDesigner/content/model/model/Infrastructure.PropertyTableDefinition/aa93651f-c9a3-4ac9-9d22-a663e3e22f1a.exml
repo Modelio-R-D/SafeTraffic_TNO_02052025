@@ -23,7 +23,7 @@
             </LINK>
             <COMP relation="Descriptor">
               <OBJECT>
-                <ID name="" mc="Infrastructure.Note" uid="5346749d-7a4e-421d-b55e-5d5d9ecc78a3"/>
+                <ID name="" mc="Infrastructure.Note" uid="e2758251-3751-4e5c-9d29-130aa38d9850"/>
                 <ATTRIBUTES>
                   <ATT name="Content"><![CDATA[%propertydefinition.TPropertyMappingTable.serviceTemplatePropertyRef.description]]></ATT>
                   <ATT name="MimeType"><![CDATA[text/plain]]></ATT>
@@ -53,7 +53,7 @@
             </LINK>
             <COMP relation="Descriptor">
               <OBJECT>
-                <ID name="" mc="Infrastructure.Note" uid="4e0f3ef8-c6aa-494d-a1f7-8917e8dd08c6"/>
+                <ID name="" mc="Infrastructure.Note" uid="68ddee5f-32be-4db1-a2fe-d5420acdad86"/>
                 <ATTRIBUTES>
                   <ATT name="Content"><![CDATA[%propertydefinition.TPropertyMappingTable.targetObjectRef.description]]></ATT>
                   <ATT name="MimeType"><![CDATA[text/plain]]></ATT>
@@ -83,7 +83,7 @@
             </LINK>
             <COMP relation="Descriptor">
               <OBJECT>
-                <ID name="" mc="Infrastructure.Note" uid="589d6d43-e4c0-4f92-9406-da1d71cc3b34"/>
+                <ID name="" mc="Infrastructure.Note" uid="31b3e726-6381-4a8a-aee3-934c546ac759"/>
                 <ATTRIBUTES>
                   <ATT name="Content"><![CDATA[%propertydefinition.TPropertyMappingTable.targetPropertyRef.description]]></ATT>
                   <ATT name="MimeType"><![CDATA[text/plain]]></ATT>

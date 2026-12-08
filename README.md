@@ -252,6 +252,9 @@ cyberattack*:
 - Three attack surfaces: the **cloud infrastructure**, the **edge devices** and the **sensor network**.
 - Each leaf is a concrete attack (denial of service, man-in-the-middle, firmware tampering, data spoofing...), with
   a note naming its **countermeasure**.
+- **Green** attacks are countered by one of the four countermeasures developed in MYRTUS (hash, encryption-decryption,
+  key exchange, digital signature). **Beige** ones only have a proposed countermeasure (DDoS protection, malware
+  detection by AI, side-channel secure library).
 
 Attack Tree Designer has its own palette, with the **Attack Tree** tools (attacks, gates, countermeasures) and
 **Notes**:

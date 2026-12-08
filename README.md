@@ -37,6 +37,7 @@ node templates and the CSAR export step by step. This page builds on them.
 - [Step 5: export the CSAR](#step-5-export-the-csar)
 - [Try it yourself](#try-it-yourself)
 - [Repository structure](#repository-structure)
+- [License](#license)
 
 ## The application
 
@@ -335,5 +336,9 @@ Undo your changes before you pull a newer version of this repository, or work on
 ```
 
 Edit the model in Modelio, not the `.exml` files: they are Modelio's own XML format.
+
+## License
+
+GNU General Public License v3.0: see [LICENSE](LICENSE).
 
 This work is part of the [MYRTUS Horizon Europe project](https://myrtus-project.eu/) (Grant No. 101135183).

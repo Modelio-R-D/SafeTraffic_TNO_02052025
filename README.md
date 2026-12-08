@@ -1,7 +1,7 @@
-# MYRTUS Mobility use case (SafeTraffic): a TOSCA Designer example
+# MYRTUS Safe Traffic Management (mobility use case): a TOSCA Designer example
 
-This repository is a [Modelio](https://github.com/ModelioOpenSource/Modelio) project. It models the **MYRTUS
-Mobility use case**, a smart traffic intersection, in TOSCA with
+This repository is a [Modelio](https://github.com/ModelioOpenSource/Modelio) project. It models **Safe Traffic
+Management**, the MYRTUS mobility use case: a smart traffic intersection, in TOSCA with
 [TOSCA Designer](https://github.com/Modelio-R-D/ToscaDesigner). It also holds the attack tree of the intersection,
 made with the Attack Tree Designer module.
 

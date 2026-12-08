@@ -23,7 +23,7 @@
             </LINK>
             <COMP relation="Descriptor">
               <OBJECT>
-                <ID name="" mc="Infrastructure.Note" uid="709427d2-e7b0-465d-b0dc-7722485d3426"/>
+                <ID name="" mc="Infrastructure.Note" uid="2bcca120-a69c-412e-8052-6b179de9c0d8"/>
                 <ATTRIBUTES>
                   <ATT name="Content"><![CDATA[%propertydefinition.TParameterTable.name.description]]></ATT>
                   <ATT name="MimeType"><![CDATA[text/plain]]></ATT>
@@ -53,7 +53,7 @@
             </LINK>
             <COMP relation="Descriptor">
               <OBJECT>
-                <ID name="" mc="Infrastructure.Note" uid="c36ae351-94bc-4a6d-befc-a347ba4177b6"/>
+                <ID name="" mc="Infrastructure.Note" uid="6e93111a-fe51-480b-b0f6-6134aef4d6c8"/>
                 <ATTRIBUTES>
                   <ATT name="Content"><![CDATA[%propertydefinition.TParameterTable.required.description]]></ATT>
                   <ATT name="MimeType"><![CDATA[text/plain]]></ATT>
@@ -83,7 +83,7 @@
             </LINK>
             <COMP relation="Descriptor">
               <OBJECT>
-                <ID name="" mc="Infrastructure.Note" uid="1d80f9fd-137f-4f4a-808b-73878e52168d"/>
+                <ID name="" mc="Infrastructure.Note" uid="18a65142-d389-4383-a1ac-0cebdbcb80c0"/>
                 <ATTRIBUTES>
                   <ATT name="Content"><![CDATA[%propertydefinition.TParameterTable.type.description]]></ATT>
                   <ATT name="MimeType"><![CDATA[text/plain]]></ATT>
@@ -113,7 +113,7 @@
             </LINK>
             <COMP relation="Descriptor">
               <OBJECT>
-                <ID name="" mc="Infrastructure.Note" uid="21bfbd48-59af-4440-a0ef-963712c5f958"/>
+                <ID name="" mc="Infrastructure.Note" uid="217fe9c6-20fd-4d7d-96e8-5422ebd84777"/>
                 <ATTRIBUTES>
                   <ATT name="Content"><![CDATA[%propertydefinition.TParameterTable.description.description]]></ATT>
                   <ATT name="MimeType"><![CDATA[text/plain]]></ATT>
@@ -143,7 +143,7 @@
             </LINK>
             <COMP relation="Descriptor">
               <OBJECT>
-                <ID name="" mc="Infrastructure.Note" uid="22adcfda-1bd3-46b6-9bac-4ca7684db91d"/>
+                <ID name="" mc="Infrastructure.Note" uid="617b0e6e-e3c2-47e7-840c-0b9a9e12529e"/>
                 <ATTRIBUTES>
                   <ATT name="Content"><![CDATA[%propertydefinition.TParameterTable.value.description]]></ATT>
                   <ATT name="MimeType"><![CDATA[text/plain]]></ATT>
@@ -173,7 +173,7 @@
             </LINK>
             <COMP relation="Descriptor">
               <OBJECT>
-                <ID name="" mc="Infrastructure.Note" uid="4838ad59-1950-4990-be6c-76cbbbc630eb"/>
+                <ID name="" mc="Infrastructure.Note" uid="a92b0482-0b33-4506-b1ef-c7f217ae3a60"/>
                 <ATTRIBUTES>
                   <ATT name="Content"><![CDATA[%propertydefinition.TParameterTable.default.description]]></ATT>
                   <ATT name="MimeType"><![CDATA[text/plain]]></ATT>
@@ -203,7 +203,7 @@
             </LINK>
             <COMP relation="Descriptor">
               <OBJECT>
-                <ID name="" mc="Infrastructure.Note" uid="6ac2daf8-d55a-4339-a0e5-d3019c49ec4d"/>
+                <ID name="" mc="Infrastructure.Note" uid="e9e2e2d4-4f96-4f55-a2ff-916460884906"/>
                 <ATTRIBUTES>
                   <ATT name="Content"><![CDATA[%propertydefinition.TParameterTable.status.description]]></ATT>
                   <ATT name="MimeType"><![CDATA[text/plain]]></ATT>
@@ -233,7 +233,7 @@
             </LINK>
             <COMP relation="Descriptor">
               <OBJECT>
-                <ID name="" mc="Infrastructure.Note" uid="b7b56420-fab1-41e8-94d2-c84fcd055a70"/>
+                <ID name="" mc="Infrastructure.Note" uid="ce117389-e7eb-47a9-b24a-c650cb720c4a"/>
                 <ATTRIBUTES>
                   <ATT name="Content"><![CDATA[%propertydefinition.TParameterTable.constraints.description]]></ATT>
                   <ATT name="MimeType"><![CDATA[text/plain]]></ATT>

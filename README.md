@@ -63,12 +63,18 @@ feed and the tracker: `Hash`, `DigitalSignature`, `EncryptionDecryption` and `Ke
    [TOSCA Designer installation](https://github.com/Modelio-R-D/ToscaDesigner/blob/main/docs/Installation.md#downloads).
    You do not need to install any module: the project brings its own copies of TOSCA Designer and Attack Tree
    Designer (in `data/backups/modules`), and Modelio loads them when it opens the project.
-2. Clone this repository into your Modelio workspace folder (by default `modelio/workspace` in your home folder):
+2. Put the project in your Modelio workspace folder: `C:\Users\<you>\modelio\workspace` on Windows,
+   `~/modelio/workspace` on Linux. Either way works:
+   - **Without Git:** at the top of this page, click **Code > Download ZIP**. Extract the ZIP (on Windows:
+     right-click it, **Extract All**). Take the folder that contains `project.conf` (it is named
+     `SafeTraffic_TNO_02052025-main`), move it into the workspace folder, and rename it
+     `SafeTraffic_TNO_02052025`.
+   - **With Git:**
 
-   ```sh
-   cd ~/modelio/workspace
-   git clone https://github.com/Modelio-R-D/SafeTraffic_TNO_02052025.git
-   ```
+     ```sh
+     cd ~/modelio/workspace
+     git clone https://github.com/Modelio-R-D/SafeTraffic_TNO_02052025.git
+     ```
 
 3. Start Modelio. **SafeTraffic_TNO_02052025** is listed in the workspace: double-click it to open it. If Modelio
    was already running, use **File > Switch workspace** on the same folder, or restart it.
@@ -299,26 +305,138 @@ TOSCA Designer shows **Success**. The CSAR holds `TOSCA-Metadata/TOSCA.meta` and
 (`TrafficApplication.tosca`, with the node templates, relationship templates and policies) and one file per node
 type.
 
-To read it, open the `.csar` with any zip tool. An older export (September 2025) is at the root of this
+To read it: the CSAR is a zip file. On Windows, copy it, rename the copy from `.csar` to `.zip`, right-click it and
+choose **Extract All**; on Linux, `unzip TrafficApplication.csar -d TrafficApplication`. Then open
+`_definitions/TrafficApplication.tosca` in any text editor. An older export (September 2025) is at the root of this
 repository, as `SafeTraffic_TNO_10092025.csar` and unzipped in `SafeTraffic_TNO_10092025/`.
 
 ## Try it yourself
 
-1. **Add a policy.** In the **TrafficApplication policies** diagram, add a policy `night_scaling` of type
-   `tosca.policies.Scaling`, with `Myrtus-Compute_0` as target and a trigger (condition `traffic_density < 5`,
-   action `scale_down: 1`). Export, and find it under `policies`.
-2. **Move a service.** Add a second compute node, `Myrtus-Compute_1`, and host `CollisionPredictor` on it instead
-   of `Myrtus-Compute_0`. Check the new `host` requirement in the CSAR.
-3. **Change a level.** Set the `dataSensitivity` of `RedLightDetection` to `Low`, export, and find the new value
-   under its `metadata`.
-4. **Close a gap in the tree.** The tree gives "DDoS protection service" as the countermeasure for denial of
-   service, but the topology has no such node template. Add one, of type `MyrtusSecurityCounterMeasure`, attached
-   to `Myrtus-Compute_0`.
-5. **Audit the topology.** Right-click `example.eu.myrtus.nodetypes` and choose
-   **TOSCA Designer > Audit topology**. The report lists architectural risks. The model gives few hardware details
-   about `Myrtus-Compute_0`, so expect few findings.
+Five exercises, each independent of the others. After each one, export the CSAR
+([Step 5](#step-5-export-the-csar)), open `_definitions/TrafficApplication.tosca`, and compare it with the expected
+result. In a field that takes a model element (a type, a node, a relationship), click the value, press
+**Ctrl+Space** and double-click your choice. The diagrams are under `example.eu.myrtus.nodetypes` in the model
+browser: double-click one to open it.
 
-Undo your changes before you pull a newer version of this repository, or work on a branch.
+If the export shows **CSAR file generated with problems** instead of **Success**, read the list: each line names
+what to fix.
+
+### 1. Add a policy
+
+Goal: a policy that scales the compute node down at night, when there is little traffic.
+
+1. Open the diagram **TrafficApplication policies**.
+2. In the palette, under **Attributes**, click **Policy**, then click **inside the `Policies` box**, below the last
+   policy. Type `night_scaling` and press Enter.
+
+   The policy must be inside the box: a policy dropped next to it is not exported. To check, look in the model
+   browser: `night_scaling` must be under `Policies`. If it is not, drag it onto `Policies` there.
+3. Select `night_scaling`. In the **TOSCA Properties** view:
+   - **Policy Type**: `Scaling` (Ctrl+Space; it is the TOSCA type `tosca.policies.Scaling`);
+   - **Targets**: open the list and choose **Add Myrtus-Compute_0**.
+4. Add its trigger. In the palette, under **Attributes**, click **Trigger**, then click inside `night_scaling`.
+   Name it `night_scaling_trigger`.
+
+   With TOSCA Designer 0.6.1, the policies diagram has no **Trigger** tool: drag `night_scaling` from the model
+   browser into the diagram **TrafficApplication overview**, and use the **Trigger** tool of that diagram's
+   palette, under **Policies**.
+5. Select `night_scaling_trigger`, and fill in **Condition**: `traffic_density < 5` and **Action**:
+   `scale_down: 1`.
+
+Expected result, under `policies`:
+
+```yaml
+      - night_scaling:
+          type: tosca.policies.Scaling
+          targets: [Myrtus-Compute_0]
+          triggers:
+            night_scaling_trigger:
+              condition: "traffic_density < 5"
+              action: "scale_down: 1"
+```
+
+### 2. Move a service to another node
+
+Goal: run `CollisionPredictor` on a second compute node, `Myrtus-Compute_1`.
+
+A node template is hosted on one node, and here two elements say where: the **HostedOn** link drawn in the diagram
+(`con_HostedOn_4`), and the `host` requirement modelled in the node template, which names that link. Both must
+change.
+
+1. Open the diagram **TrafficApplication topology**.
+2. Add the new node: in the palette, under **Templates**, click **NodeTemplate**, then click next to
+   `Myrtus-Compute_0`. Name it `Myrtus-Compute_1`. In the **TOSCA Properties** view, set its **Node Type** to
+   `Myrtus-Compute`.
+3. Delete the old link: right-click the HostedOn link from `CollisionPredictor` to `Myrtus-Compute_0`
+   (`con_HostedOn_4`) and choose **Delete**.
+4. Draw the new link: in the palette, under **Templates**, click **RelationshipTemplate**, click the name bar of
+   `CollisionPredictor`, then the name bar of `Myrtus-Compute_1`. In the **TOSCA Properties** view, set its
+   **Type** to `hostedOn` and its **Name** to `con_HostedOn_8`.
+5. Update the requirement: select `host` in the **Requirements** box of `CollisionPredictor` (or in the model
+   browser, under `CollisionPredictor`). Set its **Node** to `Myrtus-Compute_1` and its **Relationship** to
+   `con_HostedOn_8`.
+
+Expected result, in `CollisionPredictor`:
+
+```yaml
+      requirements:
+        - host:
+            node: Myrtus-Compute_1
+            relationship: con_HostedOn_8
+            capability: host
+```
+
+If you skip step 3 or step 5, `CollisionPredictor` ends up with two hosts: TOSCA Designer 0.6.2 reports it at
+export ("hosted on 2 nodes"). If you skip the relationship type in step 4, the new link is exported as a
+`dependency`, and the export reports a relationship template without a type.
+
+### 3. Change a level
+
+Goal: lower the data sensitivity of `RedLightDetection`.
+
+1. Open the diagram **TrafficApplication topology**.
+2. In `RedLightDetection`, select the line `dataSensitivity` (the **M** icon: a metadata).
+3. In the **TOSCA Properties** view, set **Value** to `Low`. Type it exactly, with no space before or after: the
+   value is exported as typed.
+
+Expected result, in `RedLightDetection`:
+
+```yaml
+      metadata:
+        dataSensitivity: "Low"
+        dataIntegrity: "High"
+```
+
+### 4. Close a gap between the attack tree and the topology
+
+Goal: the attack tree gives "DDoS protection service" as the countermeasure for denial of service, but the topology
+has no such node template. Add it.
+
+1. Open the diagram **TrafficApplication topology**.
+2. In the palette, under **Templates**, click **NodeTemplate**, then click next to `Myrtus-Compute_0`. Name it
+   `DDoSProtection`. In the **TOSCA Properties** view, set its **Node Type** to `MyrtusSecurityCounterMeasure`.
+3. In the palette, click **RelationshipTemplate**, click the name bar of `DDoSProtection`, then the name bar of
+   `Myrtus-Compute_0`. Set the link's **Type** to `attachesTo`.
+
+Expected result, a new node template:
+
+```yaml
+    DDoSProtection:
+      type: example.eu.myrtus.nodetypes.MyrtusSecurityCounterMeasure
+      requirements:
+        - dependency:
+            node: Myrtus-Compute_0
+            relationship: tosca.relationships.AttachesTo
+```
+
+### 5. Audit the topology
+
+Right-click `example.eu.myrtus.nodetypes` in the model browser and choose **TOSCA Designer > Audit topology**. An
+HTML report opens in your browser, with the architectural risks found. The model gives few hardware details about
+`Myrtus-Compute_0`, so expect few findings.
+
+Undo your changes before you pull a newer version of this repository, or work on a branch. If you downloaded the
+ZIP, download it again to start over.
 
 ## Repository structure
 

@@ -14,7 +14,7 @@ Use it as learning material once you know the basics. Besides node types and nod
 | | |
 | --- | --- |
 | Modelio | Open Source 5.4.1 |
-| TOSCA Designer | 0.6.01 (included in the project) |
+| TOSCA Designer | 0.6.02 (included in the project) |
 | TOSCA output | TOSCA Simple Profile in YAML 1.3 (2.0 on request) |
 | Use case partner | TNO |
 | Other MYRTUS use cases | [Face Application](https://github.com/Modelio-R-D/MyrtusFaceAppToscaDesigner) (start there), [Healthcare](https://github.com/Modelio-R-D/Myrtus-Healthcare-Use-Case) |
@@ -336,10 +336,6 @@ Goal: a policy that scales the compute node down at night, when there is little 
    - **Targets**: open the list and choose **Add Myrtus-Compute_0**.
 4. Add its trigger. In the palette, under **Attributes**, click **Trigger**, then click inside `night_scaling`.
    Name it `night_scaling_trigger`.
-
-   With TOSCA Designer 0.6.1, the policies diagram has no **Trigger** tool: drag `night_scaling` from the model
-   browser into the diagram **TrafficApplication overview**, and use the **Trigger** tool of that diagram's
-   palette, under **Policies**.
 5. Select `night_scaling_trigger`, and fill in **Condition**: `traffic_density < 5` and **Action**:
    `scale_down: 1`.
 
@@ -386,8 +382,8 @@ Expected result, in `CollisionPredictor`:
             capability: host
 ```
 
-If you skip step 3 or step 5, `CollisionPredictor` ends up with two hosts: TOSCA Designer 0.6.2 reports it at
-export ("hosted on 2 nodes"). If you skip the relationship type in step 4, the new link is exported as a
+If you skip step 3 or step 5, `CollisionPredictor` ends up with two hosts: the export reports it ("hosted
+on 2 nodes"). If you skip the relationship type in step 4, the new link is exported as a
 `dependency`, and the export reports a relationship template without a type.
 
 ### 3. Change a level
